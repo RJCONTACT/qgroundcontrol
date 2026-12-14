@@ -325,6 +325,10 @@ Item {
         }
     }
 
+    ProposedPlanController {
+        id: proposedPlanController
+    }
+
     Item {
         id: mainPlanViewArea
         anchors.left: parent.left
@@ -645,6 +649,18 @@ Item {
             mapControl: _root.editorMap
             autoHide: true
             visible: !_root._useGeoMapEngine
+        }
+
+        ProposedPlanPanel {
+            id: proposedPlanPanel
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: Math.min(parent.width / 3, ScreenTools.defaultFontPixelWidth * 36)
+            z: QGroundControl.zOrderWidgets + 1
+            visible: proposedPlanController.hasProposal
+            planMasterController: _planMasterController
+            proposedPlanController: proposedPlanController
         }
 
         PlanViewRightPanel {

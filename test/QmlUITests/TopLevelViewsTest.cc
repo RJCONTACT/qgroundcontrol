@@ -184,6 +184,28 @@ void TopLevelViewsTest::_testNavigateViews()
     stopUI();
 }
 
+void TopLevelViewsTest::_testReturnFromViewsWithoutDropdown()
+{
+    startUI();
+    if (QTest::currentTestFailed())
+        return;
+
+    // Plan view has its own visible way back to Fly
+    QVERIFY(clickToolSelectDropdownButton(QStringLiteral("toolbar_viewPlan")));
+    QVERIFY(findVisibleItem(_rootItem, QStringLiteral("mainView_plan"), 1000));
+    QVERIFY(clickButton(QStringLiteral("planToolbar_flyViewButton")));
+    QVERIFY(findVisibleItem(_rootItem, QStringLiteral("mainView_fly"), 1000));
+
+    // A tool opened from Fly returns to Fly from its own toolbar
+    QVERIFY(clickToolSelectDropdownButton(QStringLiteral("toolbar_viewSettings")));
+    QVERIFY(findVisibleItem(_rootItem, QStringLiteral("mainView_toolDrawer"), 1000));
+    QVERIFY(clickButton(QStringLiteral("mainView_toolDrawerBackButton")));
+    QTRY_VERIFY(!findVisibleItem(_rootItem, QStringLiteral("mainView_toolDrawer"), 0));
+    QVERIFY(findVisibleItem(_rootItem, QStringLiteral("mainView_fly"), 1000));
+
+    stopUI();
+}
+
 void TopLevelViewsTest::_testSettingsSectionVisibility()
 {
     startUI();

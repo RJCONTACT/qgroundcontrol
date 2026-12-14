@@ -150,34 +150,34 @@ Item {
         anchors.top:                control.bottom
         anchors.topMargin:          _margins
         x:                          control.mapFromItem(guidedActionConfirm.parent, guidedActionConfirm.x, 0).x + (guidedActionConfirm.width - guidedActionMessageDisplay.width) / 2
-        width:                      messageLabel.contentWidth + (_margins * 2)
-        height:                     messageLabel.contentHeight + (_margins * 2)
+        width:                      messageLayout.implicitWidth + (_margins * 2)
+        height:                     messageLayout.implicitHeight + (_margins * 2)
         color:                      qgcPal.windowTransparent
         radius:                     ScreenTools.defaultBorderRadius
         visible:                    guidedActionConfirm.visible
 
-        QGCLabel {
-            id:         messageLabel
+        // Stays up for as long as the confirmation does, so the operator can read what the action will do
+        ColumnLayout {
+            id:         messageLayout
             x:          _margins
             y:          _margins
-            width:      ScreenTools.defaultFontPixelWidth * 30
-            wrapMode:   Text.WordWrap
-            text:       guidedActionConfirm.message
-        }
+            spacing:    _margins
 
-        PropertyAnimation {
-            id:         messageOpacityAnimation
-            target:     guidedActionMessageDisplay
-            property:   "opacity"
-            from:       1
-            to:         0
-            duration:   500
-        }
+            QGCLabel {
+                id:                     messageLabel
+                Layout.preferredWidth:  ScreenTools.defaultFontPixelWidth * 30
+                wrapMode:               Text.WordWrap
+                text:                   guidedActionConfirm.message
+                visible:                text !== ""
+            }
 
-        Timer {
-            id:             messageFadeTimer
-            interval:       4000
-            onTriggered:    messageOpacityAnimation.start()
+            QGCLabel {
+                Layout.preferredWidth:  messageLabel.Layout.preferredWidth
+                wrapMode:               Text.WordWrap
+                text:                   qsTr("Press and hold %1 to confirm.").arg(guidedActionConfirm.title)
+                color:                  qgcPal.textSecondary
+                font.pointSize:         ScreenTools.smallFontPointSize
+            }
         }
     }
 

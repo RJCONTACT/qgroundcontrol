@@ -60,6 +60,7 @@ qt_add_qml_module(
         PlanTreeView.qml
         PlanView.qml
         PlanViewRightPanel.qml
+        ProposedPlanPanel.qml
         PlanViewGeoMap.qml
         RallyPointAltitudeEditor.qml
         RallyPointEditorHeader.qml

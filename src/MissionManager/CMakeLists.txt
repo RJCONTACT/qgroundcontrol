@@ -55,6 +55,8 @@ target_sources(
         PlanManager.h
         PlanMasterController.cc
         PlanMasterController.h
+        ProposedPlanController.cc
+        ProposedPlanController.h
         RallyPoint.cc
         RallyPointController.cc
         RallyPointController.h
