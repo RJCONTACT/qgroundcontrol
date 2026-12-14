@@ -161,6 +161,37 @@ Designing for both roughly doubles the edge cases in Fly View and Setup.
 
 ---
 
+### D-007 · Fix navigation exits and guided-action confirmations first
+- Date: 2026-12-14
+- Status: Decided (designs for fixes 1–5 approved 2026-12-14; proposals A–C on hold)
+- Decided by: Claude proposed; Rishik approved the before/after designs for fixes 1–5
+- Lens: UX
+
+**Context** — Before redesigning screens, the stock QGroundControl UI on `blackblade/ui` was given a heuristic
+evaluation (Nielsen's 10 heuristics, severity 0–4) to find where operators struggle today.
+**Problem / evidence** — 14 issues and 2 strengths, from reading the QML source; no running build was used.
+Five issues are major (severity 3): Plan view and the full-screen tools have no visible exit; view switching hides
+behind the logo; the guided-action explanation fades after 4 s while the command is still pending; and the
+Emergency Stop confirmation looks like a routine command.
+**Options considered**
+| Option | Pros | Cons |
+|---|---|---|
+| A. Fix the major issues now with small QML changes | Ships quickly; each change is reviewable; keeps upstream mergeable | Leaves the logo menu as the main navigation |
+| B. Wait and fix them inside the Fly View redesign | One coherent redesign | Operators keep the issues until then; no baseline before/after |
+**Decision** — Option A, proposed: visible Fly / Back buttons, Ctrl+1–5 view shortcuts, a persistent guided-action
+explanation with a hold hint and a labelled Cancel, a red Emergency Stop confirmation, and palette status colors.
+**Trade-offs accepted** — The logo menu stays; a persistent view switcher is left to the redesign.
+**Risks** — Not yet compiled or tried in the simulator; contrast of the status gradient must be checked in a build.
+**Evidence / artefacts** — Evaluation write-up: https://claude.ai/artifact/SFz4LhUzhFXxzWywivAKqe ;
+before/after designs: https://claude.ai/artifact/4shsqoPYwrwmoUwSLphQV4 ; code: https://github.com/RJCONTACT/qgroundcontrol/pull/2
+**Process** — Rishik asked for visual designs before code changes; from here on, UI changes get a before/after
+design approved first.
+**To measure** — Time and clicks to return from Plan or Settings to Fly; whether a first-time user completes
+takeoff confirmation without a failed tap (simulator sessions, before vs after).
+**Case-study angle** — Measuring the inherited UI before redesigning it, and fixing what is unsafe or confusing first.
+
+---
+
 ## What didn't work
 
 ### W-001 · Forked repo would not register the Windows build workflow
