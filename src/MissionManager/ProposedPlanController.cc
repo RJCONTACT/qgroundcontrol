@@ -1,5 +1,7 @@
 #include "ProposedPlanController.h"
 
+#include <utility>
+
 #include <QtCore/QDateTime>
 #include <QtCore/QDir>
 #include <QtCore/QFile>
@@ -51,7 +53,7 @@ bool proposedPlanIsNavCommand(int command)
 
 void proposedPlanAddItems(const QJsonArray& items, ProposedPlanRoute& route)
 {
-    for (const QJsonValue& itemValue : items) {
+    for (const auto& itemValue : items) {
         const QJsonObject item = itemValue.toObject();
         if (item.contains(QStringLiteral("TransectStyleComplexItem"))) {
             proposedPlanAddItems(
@@ -88,7 +90,7 @@ QPointF proposedPlanProject(const QGeoCoordinate& origin, const QGeoCoordinate& 
 {
     const double distance = origin.distanceTo(coord);
     const double azimuth = qDegreesToRadians(origin.azimuthTo(coord));
-    return QPointF(distance * qSin(azimuth), -distance * qCos(azimuth));
+    return {distance * qSin(azimuth), -distance * qCos(azimuth)};
 }
 
 }  // namespace
@@ -142,7 +144,7 @@ void ProposedPlanController::refresh()
     _pendingCount = static_cast<int>(files.count());
 
     // Newest first; a file that is still being written or is not a Plan is skipped until it changes again
-    for (const QFileInfo& fileInfo : files) {
+    for (const QFileInfo& fileInfo : std::as_const(files)) {
         if (_loadProposal(fileInfo.absoluteFilePath())) {
             emit proposalChanged();
             return;
@@ -156,26 +158,26 @@ void ProposedPlanController::refresh()
 QString ProposedPlanController::takeProposal(bool discard)
 {
     if (_filePath.isEmpty()) {
-        return QString();
+        return {};
     }
 
     const QString destFolder = QDir(_folder).filePath(discard ? kDiscardedPlanFolderName : kReviewedPlanFolderName);
     if (!QDir().mkpath(destFolder)) {
         qCWarning(ProposedPlanControllerLog) << "Unable to create folder:" << destFolder;
-        return QString();
+        return {};
     }
 
     const QFileInfo sourceInfo(_filePath);
     const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"));
-    const QString destPath = QDir(destFolder)
-                                 .filePath(QStringLiteral("%1-%2.%3")
-                                               .arg(sourceInfo.completeBaseName(), stamp,
-                                                    QString::fromLatin1(AppSettings::planFileExtension)));
+    QString destPath = QDir(destFolder)
+                           .filePath(QStringLiteral("%1-%2.%3")
+                                         .arg(sourceInfo.completeBaseName(), stamp,
+                                              QString::fromLatin1(AppSettings::planFileExtension)));
 
     if (!QFile::rename(_filePath, destPath)) {
         qCWarning(ProposedPlanControllerLog) << "Unable to move proposal"
                                              << "from:" << _filePath << "to:" << destPath;
-        return QString();
+        return {};
     }
 
     refresh();
