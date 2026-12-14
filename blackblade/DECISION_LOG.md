@@ -163,8 +163,8 @@ Designing for both roughly doubles the edge cases in Fly View and Setup.
 
 ### D-007 · Fix navigation exits and guided-action confirmations first
 - Date: 2026-12-14
-- Status: Proposed
-- Decided by: Claude proposed; awaiting Rishik's review of the pull request
+- Status: Decided (designs for fixes 1–5 approved 2026-12-14; proposals A–C on hold)
+- Decided by: Claude proposed; Rishik approved the before/after designs for fixes 1–5
 - Lens: UX
 
 **Context** — Before redesigning screens, the stock QGroundControl UI on `blackblade/ui` was given a heuristic
@@ -182,7 +182,10 @@ Emergency Stop confirmation looks like a routine command.
 explanation with a hold hint and a labelled Cancel, a red Emergency Stop confirmation, and palette status colors.
 **Trade-offs accepted** — The logo menu stays; a persistent view switcher is left to the redesign.
 **Risks** — Not yet compiled or tried in the simulator; contrast of the status gradient must be checked in a build.
-**Evidence / artefacts** — Evaluation write-up: https://claude.ai/artifact/SFz4LhUzhFXxzWywivAKqe
+**Evidence / artefacts** — Evaluation write-up: https://claude.ai/artifact/SFz4LhUzhFXxzWywivAKqe ;
+before/after designs: https://claude.ai/artifact/4shsqoPYwrwmoUwSLphQV4 ; code: https://github.com/RJCONTACT/qgroundcontrol/pull/2
+**Process** — Rishik asked for visual designs before code changes; from here on, UI changes get a before/after
+design approved first.
 **To measure** — Time and clicks to return from Plan or Settings to Fly; whether a first-time user completes
 takeoff confirmation without a failed tap (simulator sessions, before vs after).
 **Case-study angle** — Measuring the inherited UI before redesigning it, and fixing what is unsafe or confusing first.
