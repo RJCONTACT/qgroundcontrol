@@ -159,6 +159,32 @@ Designing for both roughly doubles the edge cases in Fly View and Setup.
 **Risks** — Target users may turn out to fly ArduPilot; mitigation is to revisit after the first Fly View redesign.
 **Case-study angle** — Narrowing scope deliberately so one designer can ship a coherent v1.
 
+### D-008 · Plans made by Claude arrive in Black Blade for review before they reach the drone
+- Date: 2026-12-14
+- Status: Decided
+- Decided by: Rishik (picked option 2 of 4 and asked for it to be built); Claude proposed the options
+- Lens: Both
+
+**Context** — Rishik plans missions with Claude through the px4-drone MCP server, which uploads straight to PX4.
+QGC only reads the mission at connect or on File › Download, and ignores `mission_id` in `MISSION_CURRENT`, so
+the new plan never shows up in the UI without manual steps.
+**Options considered**
+| Option | Pros | Cons |
+|---|---|---|
+| 1. Auto-sync on `mission_id` change | Black Blade-only change | Needs PX4 1.15+; plan is already on the drone before anyone sees it |
+| 2. Review plans from Claude | Human approves every AI plan before upload; strongest safety story | Black Blade and MCP server both change |
+| 3. Plan inbox folder | Simple; keeps history | Still a separate step from upload |
+| 4. Sync button + mismatch light | Smallest change | Manual |
+**Decision** — Option 2. The MCP server writes a `.plan` file to `<save path>/Proposals`; Plan view shows a review
+panel with a route preview and stats, and the plan goes to the vehicle only when the operator presses Upload.
+**Rationale** — Keeps a person in the loop for AI-generated routes, which suits a professional GCS.
+**Trade-offs accepted** — Missions uploaded by other tools straight to the vehicle are still not detected (options 1/4).
+**Risks** — MCP and Black Blade must agree on the folder; mitigation is a documented contract
+(`blackblade/PROPOSED_PLANS.md`).
+**Evidence / artefacts** — Mockups: https://claude.ai/artifact/DwR6ZwyqngjvQFdUuER6S4
+**To measure** — Steps from "ask Claude for a plan" to "plan on the vehicle" in SITL, before vs after.
+**Case-study angle** — Designing the hand-off between an AI planner and a human operator.
+
 ---
 
 ## What didn't work

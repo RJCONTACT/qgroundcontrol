@@ -1,0 +1,186 @@
+{
+  "fileType": "Plan",
+  "version": 1,
+  "groundStation": "px4-drone MCP",
+  "mission": {
+    "version": 2,
+    "firmwareType": 12,
+    "vehicleType": 2,
+    "cruiseSpeed": 15,
+    "hoverSpeed": 5.0,
+    "plannedHomePosition": [
+      47.397742,
+      8.545594,
+      488.0
+    ],
+    "items": [
+      {
+        "type": "SimpleItem",
+        "doJumpId": 1,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 22,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.397742,
+          8.545594,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 2,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 16,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.398822,
+          8.544528399999999,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 3,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 16,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.399542000000004,
+          8.545860399999999,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 4,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 16,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.399362,
+          8.5474588,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 5,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 16,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.398552,
+          8.5483912,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 6,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 16,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.397562,
+          8.547725199999999,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 7,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 16,
+        "params": [
+          0,
+          0,
+          0,
+          null,
+          47.397202,
+          8.54626,
+          40
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 40,
+        "AltitudeMode": 1
+      },
+      {
+        "type": "SimpleItem",
+        "doJumpId": 8,
+        "autoContinue": true,
+        "frame": 3,
+        "command": 20,
+        "params": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "AMSLAltAboveTerrain": null,
+        "Altitude": 0,
+        "AltitudeMode": 1
+      }
+    ]
+  },
+  "geoFence": {
+    "version": 2,
+    "circles": [],
+    "polygons": []
+  },
+  "rallyPoints": {
+    "version": 2,
+    "points": []
+  },
+  "blackBlade": {
+    "source": "Claude",
+    "name": "SITL perimeter sample",
+    "prompt": "Fly a loop around the SITL home at 40 m and return home.",
+    "validated": false
+  }
+}
