@@ -7,8 +7,9 @@ vehicle until the operator presses **Upload to vehicle**.
 ## The folder
 
 `<save path>/Proposals`, where `<save path>` is **Application Settings › General › Application Load/Save Path**.
-On Windows the default is `C:\Users\<you>\Documents\QGroundControl\Proposals`. From WSL that is
-`/mnt/c/Users/<you>/Documents/QGroundControl/Proposals`.
+On Windows the default is `C:\Users\<you>\Documents\QGroundControl\Proposals`, or
+`...\Documents\QGroundControl Daily\Proposals` for the CI-built daily installers. From WSL that is
+`/mnt/c/Users/<you>/Documents/QGroundControl Daily/Proposals`.
 
 Black Blade creates the folder when it starts. After review, files move to `Proposals/Reviewed` (loaded or
 uploaded) or `Proposals/Discarded`. Nothing is deleted.
