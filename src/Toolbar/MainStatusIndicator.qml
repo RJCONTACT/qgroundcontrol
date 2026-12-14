@@ -135,7 +135,7 @@ RowLayout {
         function mainStatusText() {
             if (_activeVehicle) {
                 if (_communicationLost) {
-                    _mainStatusBGColor = "red"
+                    _mainStatusBGColor = qgcPal.errorIndicator
                     return mainStatusLabel._commLostText
                 }
 
@@ -145,11 +145,11 @@ RowLayout {
 
                 if (_activeVehicle.armed) {
                     if (readinessStatus === VehicleReadiness.Status.NotReady) {
-                        _mainStatusBGColor = "red"
+                        _mainStatusBGColor = qgcPal.errorIndicator
                     } else if (healthWarnings || readinessStatus === VehicleReadiness.Status.Unknown || _vehicleSyncing) {
-                        _mainStatusBGColor = "yellow"
+                        _mainStatusBGColor = qgcPal.warningIndicator
                     } else {
-                        _mainStatusBGColor = "green"
+                        _mainStatusBGColor = qgcPal.successIndicator
                     }
 
                     if (_activeVehicle.underway) {
@@ -162,10 +162,10 @@ RowLayout {
                 }
 
                 if (readinessStatus === VehicleReadiness.Status.Ready) {
-                    _mainStatusBGColor = healthWarnings ? "yellow" : "green"
+                    _mainStatusBGColor = healthWarnings ? qgcPal.warningIndicator : qgcPal.successIndicator
                     return mainStatusLabel._readyToFlyText
                 }
-                _mainStatusBGColor = (readinessStatus === VehicleReadiness.Status.NotReady) ? "red" : "yellow"
+                _mainStatusBGColor = (readinessStatus === VehicleReadiness.Status.NotReady) ? qgcPal.errorIndicator : qgcPal.warningIndicator
                 return mainStatusLabel._notReadyToFlyText
             } else {
                 _mainStatusBGColor = qgcPal.brandPrimary

@@ -49,7 +49,8 @@ Rectangle {
         anchors.left: qgcButton.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        anchors.right: parent.right
+        anchors.right: flyViewButton.left
+        anchors.rightMargin: ScreenTools.defaultFontPixelWidth
         contentWidth: toolIndicators.width
         flickableDirection: Flickable.HorizontalFlick
 
@@ -60,6 +61,22 @@ Rectangle {
             planMasterController: _root.planMasterController
             statusHint: _root.statusHint
             onToolbarButtonClicked: _root.toolbarButtonClicked()
+        }
+    }
+
+    // A visible way back to flying, so returning does not depend on finding the view select drop-down
+    QGCButton {
+        id: flyViewButton
+        objectName: "planToolbar_flyViewButton"
+        anchors.right: parent.right
+        anchors.rightMargin: ScreenTools.defaultFontPixelWidth
+        anchors.verticalCenter: parent.verticalCenter
+        text: qsTr("Fly")
+        iconSource: "/qmlimages/PaperPlane.svg"
+        onClicked: {
+            if (mainWindow.allowViewSwitch()) {
+                mainWindow.showFlyView()
+            }
         }
     }
 

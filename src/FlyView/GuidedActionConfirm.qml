@@ -48,9 +48,6 @@ Item {
         guidedValueSlider.visible = false
         hideTrigger = false
         visibleTimer.stop()
-        messageDisplay.opacity = 1.0
-        messageFadeTimer.stop()
-        messageOpacityAnimation.stop()
     }
 
     // Cancel the current pending action and notify its map indicator.
@@ -69,8 +66,6 @@ Item {
 
     function _reallyShow() {
         visible = true
-        messageDisplay.opacity = 1.0
-        messageFadeTimer.start()
     }
 
     Timer {
@@ -93,6 +88,9 @@ Item {
             text:               control.title
             enabled:            true
             primary:            true
+            // Emergency stop kills the motors in flight, so it must not look like a routine command
+            backgroundColor:    control._emergencyAction ? qgcPal.colorRed : qgcPal.accent
+            fontWeight:         control._emergencyAction ? Font.Bold : Font.Normal
 
             onActivated: {
                 control.visible = false
@@ -119,25 +117,10 @@ Item {
             visible:            text !== ""
         }
 
-        Item {
-            id:                     closeButton
-            Layout.alignment:       Qt.AlignTop
-            Layout.preferredWidth:  ScreenTools.minTouchPixels
-            Layout.preferredHeight: ScreenTools.minTouchPixels
-
-            QGCColoredImage {
-                anchors.centerIn:   parent
-                width:              height
-                height:             ScreenTools.defaultFontPixelHeight * 0.5
-                source:             "/res/XDelete.svg"
-                fillMode:           Image.PreserveAspectFit
-                color:              qgcPal.textPrimary
-            }
-
-            QGCMouseArea {
-                fillItem:   parent
-                onClicked:  confirmCancelled()
-            }
+        QGCButton {
+            objectName: "guidedActionCancelButton"
+            text:       qsTr("Cancel")
+            onClicked:  confirmCancelled()
         }
     }
 }

@@ -145,10 +145,25 @@ ApplicationWindow {
 
     function showTool(toolTitle, toolSource, toolIcon) {
         toolDrawer.backIcon     = flyView.visible ? "/qmlimages/PaperPlane.svg" : "/qmlimages/Plan.svg"
+        toolDrawer.backText     = flyView.visible ? qsTr("Back to Fly") : qsTr("Back to Plan")
         toolDrawer.toolTitle    = toolTitle
         toolDrawer.toolSource   = toolSource
         toolDrawer.toolIcon     = toolIcon
         toolDrawer.visible      = true
+    }
+
+    // The view a tool was opened from stays underneath the tool drawer, so hiding the drawer returns to it
+    function closeTool() {
+        if (toolDrawer.visible && allowViewSwitch()) {
+            toolDrawer.visible = false
+        }
+    }
+
+    function _switchViewFromShortcut(showViewFunction) {
+        if (allowViewSwitch()) {
+            closeIndicatorDrawer()
+            showViewFunction()
+        }
     }
 
     function showAnalyzeTool() {
@@ -335,6 +350,42 @@ ApplicationWindow {
         onActivated:    mainWindow.close()
     }
 
+    // Desktop view switching, in the same order as the view select drop-down
+    Shortcut {
+        objectName:     "flyViewShortcut"
+        sequence:       "Ctrl+1"
+        enabled:        !ScreenTools.isMobile
+        onActivated:    mainWindow._switchViewFromShortcut(mainWindow.showFlyView)
+    }
+
+    Shortcut {
+        objectName:     "planViewShortcut"
+        sequence:       "Ctrl+2"
+        enabled:        !ScreenTools.isMobile
+        onActivated:    mainWindow._switchViewFromShortcut(mainWindow.showPlanView)
+    }
+
+    Shortcut {
+        objectName:     "analyzeViewShortcut"
+        sequence:       "Ctrl+3"
+        enabled:        !ScreenTools.isMobile && QGroundControl.corePlugin.showAdvancedUI
+        onActivated:    mainWindow._switchViewFromShortcut(mainWindow.showAnalyzeTool)
+    }
+
+    Shortcut {
+        objectName:     "configureViewShortcut"
+        sequence:       "Ctrl+4"
+        enabled:        !ScreenTools.isMobile
+        onActivated:    mainWindow._switchViewFromShortcut(mainWindow.showVehicleConfig)
+    }
+
+    Shortcut {
+        objectName:     "settingsViewShortcut"
+        sequences:      [ "Ctrl+5", StandardKey.Preferences ]
+        enabled:        !ScreenTools.isMobile && !QGroundControl.corePlugin.options.combineSettingsAndSetup
+        onActivated:    mainWindow._switchViewFromShortcut(mainWindow.showSettingsTool)
+    }
+
     background: Rectangle {
         anchors.fill:   parent
         color:          QGroundControl.globalPalette.window
@@ -432,6 +483,7 @@ ApplicationWindow {
         color:          qgcPal.window
 
         property var backIcon
+        property string backText
         property string toolTitle
         property alias toolSource:  toolDrawerLoader.source
         property var toolIcon
@@ -477,6 +529,16 @@ ApplicationWindow {
                     text:           toolDrawer.toolTitle
                     font.pointSize: ScreenTools.largeFontPointSize
                 }
+            }
+
+            QGCButton {
+                objectName:             "mainView_toolDrawerBackButton"
+                anchors.right:          parent.right
+                anchors.rightMargin:    ScreenTools.defaultFontPixelWidth
+                anchors.verticalCenter: parent.verticalCenter
+                text:                   toolDrawer.backText
+                iconSource:             toolDrawer.backIcon ? toolDrawer.backIcon : ""
+                onClicked:              mainWindow.closeTool()
             }
         }
 
