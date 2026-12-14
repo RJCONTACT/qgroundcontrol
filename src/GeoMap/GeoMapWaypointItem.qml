@@ -75,8 +75,8 @@ GeoMapItem {
     readonly property bool _isCurrentItem: item ? (item.isCurrentItem || item.hasCurrentChildItem) : false
 
     // Matches MissionItemIndexLabel.qml's existing convention: current item
-    // is "green", everything else is the plain map indicator color
-    readonly property color _markerColor: root._isCurrentItem ? "green" : qgcPal.mapIndicator
+    // is successIndicator, everything else is the plain map indicator color
+    readonly property color _markerColor: root._isCurrentItem ? qgcPal.successIndicator : qgcPal.mapIndicator
 
     // MissionItemIndexLabel also grows the indicator for the current item
     // (small: !checked) and for a group; mirrored here for both the 2D dot and 3D sphere

@@ -11,7 +11,7 @@ Item {
     property real   _margin:              ScreenTools.defaultFontPixelWidth / 2
     property real   _widgetHeight:        ScreenTools.defaultFontPixelHeight * 2.5
     property var    _guidedController:    globals.guidedControllerFlyView
-    property var    _activeVehicleColor:  "green"
+    property var    _activeVehicleColor:  qgcPal.accentSubtle
     property var    _activeVehicle:       QGroundControl.multiVehicleManager.activeVehicle
     property var    selectedVehicles:     QGroundControl.multiVehicleManager.selectedVehicles
 

@@ -34,8 +34,8 @@ GeoMapItem {
     property var dragHeightAt: null   ///< function(coordinate): height in meters at a position, for markers whose height follows it
 
     // Same conventions as GeoMapWaypointItem / MissionItemIndexLabel:
-    // checked is "green" and grown, everything else the plain indicator color
-    readonly property color _markerColor: root.checked ? "green" : qgcPal.mapIndicator
+    // checked is successIndicator and grown, everything else the plain indicator color
+    readonly property color _markerColor: root.checked ? qgcPal.successIndicator : qgcPal.mapIndicator
     readonly property real _indicatorSize: root.checked ? root.size : root.size * 0.75
 
     readonly property var _camera: scene ? scene.camera : null
