@@ -43,29 +43,45 @@ import json
 import os
 from pathlib import Path
 
-PROPOSALS = Path(os.environ.get("BLACKBLADE_PROPOSALS",
-                                "/mnt/c/Users/YOU/Documents/QGroundControl/Proposals"))
+PROPOSALS = Path(
+    os.environ.get("BLACKBLADE_PROPOSALS", "/mnt/c/Users/YOU/Documents/QGroundControl/Proposals")
+)
 
 
 def _item(seq, command, lat, lon, alt, param1=0):
     return {
-        "type": "SimpleItem", "doJumpId": seq, "autoContinue": True, "frame": 3,  # MAV_FRAME_GLOBAL_RELATIVE_ALT
-        "command": command, "params": [param1, 0, 0, None, lat, lon, alt],
-        "AMSLAltAboveTerrain": None, "Altitude": alt, "AltitudeMode": 1,
+        "type": "SimpleItem",
+        "doJumpId": seq,
+        "autoContinue": True,
+        "frame": 3,  # MAV_FRAME_GLOBAL_RELATIVE_ALT
+        "command": command,
+        "params": [param1, 0, 0, None, lat, lon, alt],
+        "AMSLAltAboveTerrain": None,
+        "Altitude": alt,
+        "AltitudeMode": 1,
     }
 
 
 def propose_plan(plan_id, name, home, waypoints, prompt="", validated=False, hover_speed=5.0):
     """home: (lat, lon, alt_amsl). waypoints: [(lat, lon, alt_rel), ...]. Takes off, flies the route, returns home."""
-    items = [_item(1, 22, home[0], home[1], waypoints[0][2])]                     # MAV_CMD_NAV_TAKEOFF
-    items += [_item(i + 2, 16, *wp) for i, wp in enumerate(waypoints)]           # MAV_CMD_NAV_WAYPOINT
-    rtl = _item(len(items) + 1, 20, 0, 0, 0)                                      # MAV_CMD_NAV_RETURN_TO_LAUNCH
+    items = [_item(1, 22, home[0], home[1], waypoints[0][2])]  # MAV_CMD_NAV_TAKEOFF
+    items += [_item(i + 2, 16, *wp) for i, wp in enumerate(waypoints)]  # MAV_CMD_NAV_WAYPOINT
+    rtl = _item(len(items) + 1, 20, 0, 0, 0)  # MAV_CMD_NAV_RETURN_TO_LAUNCH
     rtl["params"] = [0, 0, 0, 0, 0, 0, 0]
     items.append(rtl)
     plan = {
-        "fileType": "Plan", "version": 1, "groundStation": "px4-drone MCP",
-        "mission": {"version": 2, "firmwareType": 12, "vehicleType": 2, "cruiseSpeed": 15,
-                    "hoverSpeed": hover_speed, "plannedHomePosition": list(home), "items": items},
+        "fileType": "Plan",
+        "version": 1,
+        "groundStation": "px4-drone MCP",
+        "mission": {
+            "version": 2,
+            "firmwareType": 12,
+            "vehicleType": 2,
+            "cruiseSpeed": 15,
+            "hoverSpeed": hover_speed,
+            "plannedHomePosition": list(home),
+            "items": items,
+        },
         "geoFence": {"version": 2, "circles": [], "polygons": []},
         "rallyPoints": {"version": 2, "points": []},
         "blackBlade": {"source": "Claude", "name": name, "prompt": prompt, "validated": validated},
@@ -74,7 +90,10 @@ def propose_plan(plan_id, name, home, waypoints, prompt="", validated=False, hov
     tmp = PROPOSALS / f"{plan_id}.plan.tmp"
     tmp.write_text(json.dumps(plan, indent=2))
     os.replace(tmp, PROPOSALS / f"{plan_id}.plan")
-    return {"status": "proposed", "message": "Sent to Black Blade for review. It is not on the vehicle yet."}
+    return {
+        "status": "proposed",
+        "message": "Sent to Black Blade for review. It is not on the vehicle yet.",
+    }
 ```
 
 To keep a person in the loop, have the MCP server's upload step call `propose_plan` instead of uploading to PX4
